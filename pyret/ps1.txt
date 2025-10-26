@@ -1,0 +1,62 @@
+use context essentials2021
+include shared-gdrive("dcic-2021", "1wyQZj_L0qqV9Ekgr9au6RX2iqt2Ga8Ep")
+
+dogs = table: name :: String, age :: Number, gender :: String, foster-parent :: String
+  row: "Rogelio", 6, "M", "Mark"
+  row: "Nansy", 5, "F", "Mark"
+  row: "Carmen", 1, "F", "Anne"
+  row: "Natoy", 2, "M", "Tyson"
+end
+
+fun get-all-female-dogs(t :: Table) -> List<String>:
+  fun filter-female-dogs(row :: Row) -> Boolean:
+    row["gender"] == "F"
+  end
+  
+  female-dogs = filter-with(t, filter-female-dogs)
+  sorted-female-dogs = order-by(female-dogs, "name", true)
+  sorted-female-dogs.get-column("name")
+end
+
+fun human-age(t :: Table, dog-name :: String) -> Number:
+  fun filter-dog-name(row :: Row) -> Boolean:
+    row["name"] == dog-name
+  end
+  
+  fun checking(table :: Table) -> Number:
+    fun dog-age-to-human-age(age :: Number) -> Number:
+      if age == 1:
+        15
+      else if age == 2:
+        24
+      else if age > 2:
+        24 + ((age - 2) * 4)
+      else:
+        0
+      end
+    end
+    
+    if table.length() == 0:
+      0
+    else:
+      dog-age = table.row-n(0)["age"]
+      dog-age-to-human-age(dog-age)
+    end
+  end
+  
+  filtered-dog-name = filter-with(t, filter-dog-name)
+  checking(filtered-dog-name)
+end
+
+fun number-of-fostered-dogs(t :: Table, foster-parent :: String) -> Number:
+  fun filter-foster-parent(row :: Row) -> Boolean:
+    row["foster-parent"] == foster-parent
+  end
+  
+  filtered-foster-parent =  filter-with(t, filter-foster-parent)
+  filtered-foster-parent.length()
+end
+
+get-all-female-dogs(dogs)
+human-age(dogs, "Rogelio")
+number-of-fostered-dogs(dogs, "Mark")

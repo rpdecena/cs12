@@ -1,0 +1,23 @@
+1. CONSTANTS
+a. FPS & TRANSITION-TICKS
+b. SCREEN-WIDTH & SCREEN-HEIGHT
+c. EGG-RADIUS & EGG-TOSS-HEIGHT
+d. PLATFORM-WIDTH & PLATFORM-HEIGHT
+e. TOP-PLATFORM-HEIGHT, MIDDLE-PLATFORM-HEIGHT, and BOTTOM-PLATFORM-HEIGHT
+f. fun PLATFORM-X-VELOCITY
+g. TOP-PLATFORM, MIDDLE-PLATFORM, and BOTTOM-PLATFORM
+h. EGG & INIT-STATE
+
+2. DRAWING
+a. draw-top-platform, draw-middle-platform, and draw-bottom-platform
+b. draw-platforms
+c. draw-egg
+d. draw-score
+e. draw-lives
+f. draw-game-over
+g. draw-handler
+
+3. KEYBOARDS
+a. key-handler
+
+4. MAIN

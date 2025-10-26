@@ -1,0 +1,25 @@
+1. TYPES
+a. State.previous-top-dx
+
+2. DRAWING
+a. draw-new-middle-platform
+b. draw-new-top-platform
+c. draw-new-platforms
+
+3. TICKS
+a. update-y-velocity
+b. update-y-coordinate
+c. update-y-position
+d. update-top-platform-x-position, update-middle-platform-x-position, update-bottom-platform-x-position, and update-egg-x-position
+e. update-x-position
+f. update-top-platform-direction, update-middle-platform-direction, update-bottom-platform-direction, and update-egg-direction
+g. update-direction
+h. update-egg-jump
+i. update-egg-collision
+j. update-other-platforms
+k. update-transition
+l. update-egg-offscreen
+m. update-game-over
+n. tick-handler
+
+4. MAIN
